@@ -1,0 +1,264 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fondo: #fdf2f8;
+  --fondo-degradado: radial-gradient(circle at top, #fbe4f5, #fdf2f8 60%);
+  --texto: #3b0f3f;
+  --texto-suave: #6b2168;
+  --superficie: #ffffff;
+  --borde: #f0c6e4;
+  --acento: #a21caf;
+  --acento-suave: #fbe4f5;
+  --degradado-acento: linear-gradient(120deg, #db2777, #7c3aed);
+  --alerta-fondo: #fde8f4;
+  --alerta-borde: #d946ef;
+  --alerta-texto: #86198f;
+  --peligro: #b91c1c;
+}
+
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+  --fondo: #17091c;
+  --fondo-degradado: radial-gradient(circle at top, #2b0f36, #150819 65%);
+  --texto: #fbe9f6;
+  --texto-suave: #e9c9e4;
+  --superficie: #24102b;
+  --borde: #4c1d5c;
+  --acento: #f0abfc;
+  --acento-suave: #3b1245;
+  --degradado-acento: linear-gradient(120deg, #db2777, #a855f7);
+  --alerta-fondo: #40163f;
+  --alerta-borde: #e879f9;
+  --alerta-texto: #fbe9f6;
+  --peligro: #fda4af;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--fondo);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--fondo-degradado);
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+
+.app {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: var(--acento);
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  color: var(--acento);
+}
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 8px 24px rgb(162 28 175 / 8%);
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.resumen p {
+  margin: 0;
+  flex: 1 1 12rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--texto-suave);
+}
+
+.resumen strong {
+  font-size: 1.5rem;
+  color: var(--texto);
+}
+
+form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid #d8b4fe;
+  outline-offset: 1px;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.fila input {
+  flex: 1 1 10rem;
+}
+
+button {
+  cursor: pointer;
+  background: var(--degradado-acento);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.boton-tema {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.9rem;
+  background: transparent;
+  border: 1px solid var(--acento);
+  color: var(--acento);
+}
+
+.lista-gastos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.vacio {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.gasto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: var(--acento-suave);
+  align-items: baseline;
+}
+
+.gasto-monto {
+  font-weight: 700;
+}
+
+.gasto-categoria,
+.gasto-fecha {
+  font-size: 0.875rem;
+}
+
+.gasto-descripcion {
+  flex-basis: 100%;
+  color: var(--texto-suave);
+}
+
+.gasto .boton-eliminar {
+  margin-left: auto;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  background: transparent;
+  border: 1px solid var(--acento);
+  color: var(--acento);
+}
+
+.mensaje-error {
+  margin: 0;
+  color: var(--peligro);
+  font-weight: 600;
+}
+
+.alerta {
+  margin: 0;
+  flex-basis: 100%;
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: var(--alerta-fondo);
+  border: 1px solid var(--alerta-borde);
+  color: var(--alerta-texto);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .tarjeta {
+    padding: 0.875rem;
+  }
+
+  .resumen {
+    gap: 0.5rem;
+  }
+
+  .resumen strong {
+    font-size: 1.25rem;
+  }
+
+  .fila {
+    flex-direction: column;
+  }
+
+  .fila input {
+    flex: none;
+  }
+
+  .fila input,
+  .fila button {
+    width: 100%;
+  }
+}
